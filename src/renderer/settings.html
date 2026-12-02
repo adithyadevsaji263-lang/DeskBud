@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloop Desk Buddy — Controls & Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="brand">
+          <div class="avatar">💧</div>
+          <div>
+            <h1>Bloop Desk Buddy</h1>
+            <p class="subtitle">Time checks, funny water nudges & 5-min stand-up breaks</p>
+          </div>
+        </div>
+        <span id="statusPill" class="status-pill">HIDDEN</span>
+      </div>
+
+      <section class="card">
+        <div class="card-title">Live Activity Timers</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Active Sitting</div>
+            <div id="sittingStat" class="stat-value">00:00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Next Water</div>
+            <div id="waterStat" class="stat-value">45:00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Next Time Check</div>
+            <div id="peekStat" class="stat-value">20:00</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Preview Bloop Animations Now</div>
+        <div class="demo-grid">
+          <button id="demoTimeBtn" class="demo-btn">🕒 Show Time Pop-In</button>
+          <button id="demoWaterBtn" class="demo-btn">💧 Drink Water Animation</button>
+          <button id="demoStandBtn" class="demo-btn">🏃 Stand-Up Break Alert</button>
+          <button id="demoStartBreakBtn" class="demo-btn">⏱ Start 5-Min Break</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Reminder Intervals</div>
+        <form id="settingsForm">
+          <div class="form-grid">
+            <label class="field-label" for="timePeekInput">
+              Time check-in interval (min)
+              <span class="field-hint">Bloop casually pops in to display the time</span>
+            </label>
+            <input id="timePeekInput" type="number" min="1" max="240" required />
+
+            <label class="field-label" for="waterInput">
+              Water reminder interval (min)
+              <span class="field-hint">Funny hydration chug animation & reminder</span>
+            </label>
+            <input id="waterInput" type="number" min="1" max="240" required />
+
+            <label class="field-label" for="sittingInput">
+              Prolonged sitting limit (min)
+              <span class="field-hint">Triggers stand-up alert when active this long</span>
+            </label>
+            <input id="sittingInput" type="number" min="1" max="300" required />
+
+            <label class="field-label" for="breakInput">
+              Break timer duration (min)
+              <span class="field-hint">Countdown started when clicking Start Break</span>
+            </label>
+            <input id="breakInput" type="number" min="1" max="60" required />
+
+            <label class="field-label" for="idleResetInput">
+              Auto-reset sitting if away (min)
+              <span class="field-hint">Resets sitting timer when keyboard/mouse is idle</span>
+            </label>
+            <input id="idleResetInput" type="number" min="1" max="30" required />
+          </div>
+
+          <label class="toggle-row" for="soundInput">
+            <span class="field-label">
+              Playful sound effects
+              <span class="field-hint">Gentle pops, water glugs & break chimes</span>
+            </span>
+            <input id="soundInput" type="checkbox" />
+          </label>
+
+          <div class="footer-actions">
+            <button id="resetSittingBtn" type="button" class="btn-ghost">Reset Sitting</button>
+            <button type="submit" class="btn-primary">Save Settings</button>
+          </div>
+          <div id="saveToast" class="save-toast"></div>
+        </form>
+      </section>
+    </div>
+
+    <script src="settings.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,26 @@
+{
+  "name": "bloop-desk-buddy",
+  "version": "1.0.0",
+  "description": "Bloop - A funny cartoon desktop buddy that displays the time, reminds you to drink water, and guides 5-minute stand-up breaks.",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "node scripts/launch.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "desk-buddy",
+    "hydration-reminder",
+    "break-timer",
+    "ergonomics",
+    "productivity"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

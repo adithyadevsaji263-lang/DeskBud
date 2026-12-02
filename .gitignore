@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+build/
+coverage/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+bloop-settings.json
+

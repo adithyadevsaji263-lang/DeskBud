@@ -1,0 +1,627 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 8px 12px 6px;
+  gap: 6px;
+  transform: translateY(115%);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.3s ease;
+}
+
+.stage.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Speech Bubble */
+.bubble {
+  position: relative;
+  width: 344px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 2px solid rgba(103, 232, 249, 0.45);
+  border-radius: 20px;
+  padding: 12px 14px 13px;
+  color: #f8fafc;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 92px;
+  width: 18px;
+  height: 18px;
+  background: rgba(15, 23, 42, 0.94);
+  border-right: 2px solid rgba(103, 232, 249, 0.45);
+  border-bottom: 2px solid rgba(103, 232, 249, 0.45);
+  transform: rotate(45deg);
+}
+
+.stage[data-mode='water_reminder'] .bubble,
+.stage[data-mode='water_reminder'] .bubble::after {
+  border-color: rgba(56, 189, 248, 0.72);
+}
+
+.stage[data-mode='stand_reminder'] .bubble,
+.stage[data-mode='stand_reminder'] .bubble::after {
+  border-color: rgba(251, 146, 60, 0.85);
+}
+
+.stage[data-mode='on_break'] .bubble,
+.stage[data-mode='on_break'] .bubble::after {
+  border-color: rgba(52, 211, 153, 0.8);
+}
+
+.bubble-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.mode-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.stage[data-mode='stand_reminder'] .mode-badge {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+.stage[data-mode='on_break'] .mode-badge,
+.stage[data-mode='break_complete'] .mode-badge {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.icon-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.75);
+  color: #cbd5e1;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(51, 65, 85, 0.95);
+  color: #ffffff;
+}
+
+.clock-box {
+  display: none;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.stage[data-mode='time_peek'] .clock-box {
+  display: flex;
+}
+
+.clock-time {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #67e8f9;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.message {
+  font-size: 14px;
+  line-height: 1.42;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.sub-meta {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* Break Timer Ring */
+.break-timer-wrap {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.stage[data-mode='on_break'] .break-timer-wrap {
+  display: flex;
+}
+
+.ring-box {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+
+.ring-svg {
+  width: 62px;
+  height: 62px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ecfdf5;
+  font-variant-numeric: tabular-nums;
+}
+
+.break-tip {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #d1fae5;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.actions:empty {
+  display: none;
+}
+
+.btn {
+  flex: 1;
+  border: none;
+  border-radius: 11px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-water {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+}
+
+.btn-break {
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.42);
+  animation: pulseGlow 1.6s ease-in-out infinite;
+}
+
+.btn-secondary {
+  flex: 0.7;
+  background: rgba(51, 65, 85, 0.85);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: #ffffff;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+  }
+  50% {
+    box-shadow: 0 6px 24px rgba(251, 146, 60, 0.75);
+  }
+}
+
+/* Mascot SVG Container */
+.mascot-wrap {
+  width: 230px;
+  height: 175px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-right: 12px;
+  filter: drop-shadow(0 10px 16px rgba(2, 6, 23, 0.38));
+}
+
+.bloop-svg {
+  width: 225px;
+  height: 175px;
+  overflow: visible;
+}
+
+/* Eye blinking */
+.eye-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blinkEyes 4.2s infinite;
+}
+
+@keyframes blinkEyes {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* Mode-specific character animations */
+.bloop-body-group {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* TIME PEEK: cheerful gentle idle bounce + wave */
+.stage[data-mode='time_peek'] .bloop-body-group {
+  animation: gentleBounce 1.8s ease-in-out infinite;
+}
+
+.stage[data-mode='time_peek'] .arm-right {
+  transform-origin: 158px 104px;
+  animation: waveHello 0.7s ease-in-out infinite alternate;
+}
+
+.stage[data-mode='time_peek'] .prop-clock {
+  opacity: 1;
+  transform-origin: 54px 104px;
+  animation: clockTickTilt 1s ease-in-out infinite alternate;
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-5px) scale(0.98, 1.03);
+  }
+}
+
+@keyframes waveHello {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(28deg);
+  }
+}
+
+@keyframes clockTickTilt {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+/* WATER REMINDER: funny dramatic chug animation */
+.stage[data-mode='water_reminder'] .bloop-body-group {
+  animation: chugBody 1.1s ease-in-out infinite;
+}
+
+.stage[data-mode='water_reminder'] .arm-left {
+  transform-origin: 72px 104px;
+  animation: liftBottleArm 1.1s ease-in-out infinite;
+}
+
+.stage[data-mode='water_reminder'] .prop-bottle {
+  opacity: 1;
+  transform-origin: 68px 98px;
+  animation: chugBottle 1.1s ease-in-out infinite;
+}
+
+.stage[data-mode='water_reminder'] .water-drops {
+  opacity: 1;
+  animation: splashDrops 0.85s linear infinite;
+}
+
+@keyframes chugBody {
+  0%, 100% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+  35%, 65% {
+    transform: rotate(10deg) translateY(-4px) scale(0.96, 1.05);
+  }
+}
+
+@keyframes liftBottleArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  40%, 65% {
+    transform: rotate(-55deg) translateY(-10px);
+  }
+}
+
+@keyframes chugBottle {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-10deg);
+  }
+  40%, 65% {
+    transform: translate(22px, -36px) rotate(68deg);
+  }
+}
+
+@keyframes splashDrops {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* STAND REMINDER: bouncy energetic headband hop */
+.stage[data-mode='stand_reminder'] .bloop-body-group {
+  animation: urgentHop 0.65s ease-in-out infinite;
+}
+
+.stage[data-mode='stand_reminder'] .prop-headband {
+  opacity: 1;
+}
+
+.stage[data-mode='stand_reminder'] .arm-left {
+  transform-origin: 72px 104px;
+  animation: beckonLeft 0.45s ease-in-out infinite alternate;
+}
+
+.stage[data-mode='stand_reminder'] .arm-right {
+  transform-origin: 158px 104px;
+  animation: beckonRight 0.45s ease-in-out infinite alternate;
+}
+
+.stage[data-mode='stand_reminder'] .stand-sparks {
+  opacity: 1;
+  animation: sparkPulse 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes urgentHop {
+  0%, 100% {
+    transform: translateY(0) scale(1.06, 0.93);
+  }
+  50% {
+    transform: translateY(-14px) scale(0.94, 1.08);
+  }
+}
+
+@keyframes beckonLeft {
+  from {
+    transform: rotate(-35deg);
+  }
+  to {
+    transform: rotate(-85deg);
+  }
+}
+
+@keyframes beckonRight {
+  from {
+    transform: rotate(35deg);
+  }
+  to {
+    transform: rotate(85deg);
+  }
+}
+
+@keyframes sparkPulse {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* ON BREAK: goofy stretching & jumping jacks */
+.stage[data-mode='on_break'] .bloop-body-group {
+  animation: stretchDance 2.2s ease-in-out infinite;
+}
+
+.stage[data-mode='on_break'] .prop-headband {
+  opacity: 1;
+}
+
+.stage[data-mode='on_break'] .arm-left {
+  transform-origin: 72px 104px;
+  animation: stretchArmLeft 1.1s ease-in-out infinite alternate;
+}
+
+.stage[data-mode='on_break'] .arm-right {
+  transform-origin: 158px 104px;
+  animation: stretchArmRight 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes stretchDance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-8px) rotate(-8deg) scale(0.92, 1.1);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scale(1.04, 0.96);
+  }
+  75% {
+    transform: translateY(-8px) rotate(8deg) scale(0.92, 1.1);
+  }
+}
+
+@keyframes stretchArmLeft {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(-110deg);
+  }
+}
+
+@keyframes stretchArmRight {
+  from {
+    transform: rotate(20deg);
+  }
+  to {
+    transform: rotate(110deg);
+  }
+}
+
+/* BREAK COMPLETE: celebratory confetti & jump */
+.stage[data-mode='break_complete'] .bloop-body-group {
+  animation: happyJump 0.7s ease-in-out infinite;
+}
+
+.stage[data-mode='break_complete'] .confetti-group {
+  opacity: 1;
+  animation: confettiFloat 1.2s ease-out infinite;
+}
+
+@keyframes happyJump {
+  0%, 100% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  50% {
+    transform: translateY(-16px) scale(0.95, 1.07);
+  }
+}
+
+@keyframes confettiFloat {
+  0% {
+    transform: translateY(10px) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Toggle SVG facial expressions & props cleanly */
+.prop-clock,
+.prop-bottle,
+.water-drops,
+.prop-headband,
+.stand-sparks,
+.confetti-group {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.face-happy,
+.face-chug,
+.face-urgent,
+.face-zen {
+  display: none;
+}
+
+.stage[data-mode='time_peek'] .face-happy,
+.stage[data-mode='hidden'] .face-happy {
+  display: block;
+}
+
+.stage[data-mode='water_reminder'] .face-chug {
+  display: block;
+}
+
+.stage[data-mode='stand_reminder'] .face-urgent {
+  display: block;
+}
+
+.stage[data-mode='on_break'] .face-zen,
+.stage[data-mode='break_complete'] .face-zen {
+  display: block;
+}
+
